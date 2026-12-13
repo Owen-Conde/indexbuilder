@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "indexbuilder"
+version = "0.1.0"
+description = "Build your own stock index: start from the S&P 500, filter, weight and backtest."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["pandas>=2.0", "numpy>=1.24"]
+
+[project.optional-dependencies]
+yahoo = ["yfinance>=0.2.40"]
+universe = ["lxml>=4.9"]          # needed by pandas.read_html (Wikipedia S&P 500 list)
+app = ["streamlit>=1.30", "yfinance>=0.2.40", "lxml>=4.9"]
+dev = ["pytest>=7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/indexbuilder"]
