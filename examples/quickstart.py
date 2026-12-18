@@ -4,6 +4,10 @@ yahoo = YahooProvider()
 sp500 = Index.sp500(yahoo).named("S&P 500 (equal weight)")
 no_ai = sp500.exclude(theme="AI").named("S&P 500 without AI")
 
+
+
+
+
 print(no_ai.explain())
 print(no_ai.members().head(10))
 
